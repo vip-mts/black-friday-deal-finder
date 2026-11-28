@@ -25,12 +25,29 @@ function copyTree(src: string, dest: string): void {
   }
 }
 
+function countFiles(dir: string): number {
+  let n = 0;
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) n += countFiles(p);
+    else n += 1;
+  }
+  return n;
+}
+
 function main(): void {
   if (!existsSync(join(repoRoot, "app"))) {
     throw new Error("main.ts: no app/ directory in the repository");
   }
   if (!existsSync(join(repoRoot, "screenshots"))) {
     throw new Error("main.ts: no screenshots/ directory in the repository");
+  }
+  if (!existsSync(join(repoRoot, "app", "index.html"))) {
+    throw new Error("main.ts: no app/index.html in the repository");
+  }
+  const shotNames = readdirSync(join(repoRoot, "screenshots")).sort();
+  if (shotNames.length < 3 || shotNames.length > 4) {
+    throw new Error("main.ts: screenshots/ must hold 3 or 4 files, found " + shotNames.length);
   }
   mkdirSync(outDir, { recursive: true });
   for (const name of ["app", "screenshots", "dossier.json"]) {
@@ -47,7 +64,9 @@ function main(): void {
     app_path_max_bytes: 1000,
   });
   writeFileSync(join(outDir, "dossier.json"), dossier);
+  JSON.parse(Buffer.from(dossier).toString("utf8")); // fail loudly if the dossier is not valid JSON (buildDossier returns bytes, not a string)
   console.log("wrote " + join(outDir, "dossier.json") + " (" + dossier.length + " bytes)");
+  console.log("checked: " + countFiles(join(outDir, "app")) + " app files, " + shotNames.length + " screenshots");
 }
 
 main();
