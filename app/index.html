@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealBeacon — Real Black Friday Deals, Checked by Hand</title>
+<meta name="description" content="46 real Black Friday and Cyber Monday deals at Amazon, Best Buy, Target and Walmart, each checked 28 Nov 2026 with sale price, usual price, discount and an honest verdict.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">Black Friday 2026 · Fri 27 Nov — Cyber Monday Mon 30 Nov</p>
+  <h1>DealBeacon</h1>
+  <p class="tagline">Real Black Friday deals, checked by hand — with an honest verdict on each one.</p>
+  <p class="checked" id="checked-note"></p>
+  <dl class="stats">
+    <div><dt>Deals checked</dt><dd id="stat-deals">–</dd></div>
+    <div><dt>New lows</dt><dd id="stat-lows">–</dd></div>
+    <div><dt>Biggest saving</dt><dd id="stat-big">–</dd></div>
+    <div><dt>Deepest cut</dt><dd id="stat-pct">–</dd></div>
+  </dl>
+</header>
+
+<main>
+  <section class="toolbar" aria-label="Search and filter deals">
+    <label>Search <input id="search" type="search" placeholder="Try “AirPods”, “TV”, “Dyson”…"></label>
+    <label>Category <select id="category"></select></label>
+    <label>Store <select id="store"></select></label>
+    <label>Min. discount
+      <select id="minDiscount">
+        <option value="">Any discount</option>
+        <option value="20">20% off or more</option>
+        <option value="30">30% off or more</option>
+        <option value="40">40% off or more</option>
+        <option value="50">50% off or more</option>
+      </select>
+    </label>
+    <label>Verdict <select id="verdict"></select></label>
+    <label>Sort by
+      <select id="sort">
+        <option value="score">Best deal first</option>
+        <option value="discount">Biggest % off</option>
+        <option value="saving">Biggest $ saving</option>
+        <option value="low">Lowest price</option>
+        <option value="high">Highest price</option>
+      </select>
+    </label>
+    <button id="clear" type="button">Clear all</button>
+  </section>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <p class="empty" id="empty" hidden>No deals match those filters. Try clearing the search or lowering the minimum discount.</p>
+  <div class="grid" id="deals"></div>
+
+  <section class="compare" id="compare" aria-label="Same product compared across stores"></section>
+
+  <section class="how">
+    <h2>How a deal earns its verdict</h2>
+    <ul>
+      <li><span class="badge badge-new-low">New low</span> — the lowest price our sources have ever seen for that product.</li>
+      <li><span class="badge badge-strong">Strong price</span> — a deep, genuine cut on a product that rarely drops this far.</li>
+      <li><span class="badge badge-routine">Routine sale</span> — a small or recurring cut. Fine to buy, no reason to rush.</li>
+      <li><span class="badge badge-inflated">Inflated usual price</span> — the “usual” price is the maker’s list price, not what the product usually sells for, so the real saving is smaller than the % suggests. The card says so.</li>
+    </ul>
+    <p>Every price on this page was read on 28 Nov 2026 from the store listing as reported by the deals source named on its card (9to5Mac, MacRumors, AppleInsider, The Shortcut, TechRadar, TradingView / Benzinga, FINCHANNEL, Inksight, Topsave, ComicBook and BenefitHub). Links go to the store’s own search for the exact product, so the link always opens the matching product at that store. Prices change by the hour in a Black Friday sale — always check the price in your cart before you pay.</p>
+  </section>
+</main>
+
+<footer>
+  <p>DealBeacon is an independent deal finder. It is not affiliated with Amazon, Best Buy, Target, Walmart or any brand named here. Store and brand names belong to their owners; prices are the stores’ own, as reported on 28 Nov 2026.</p>
+</footer>
+</body>
+</html>
